@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Welcome to Your Future Store</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+  /* Reset */
+  * {
+    box-sizing: border-box;
+  }
+
+  body, html {
+    margin: 0; padding: 0; height: 100%;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    background-size: 600% 600%;
+    animation: gradientBG 15s ease infinite;
+    color: #f0f0f0;
+    overflow-x: hidden;
+  }
+
+  @keyframes gradientBG {
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+  }
+
+  .welcome-screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+    padding: 0 1rem;
+  }
+
+  .welcome-screen h1 {
+    font-weight: 600;
+    font-size: 3.5rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 15px rgba(255,255,255,0.3);
+  }
+
+  .welcome-screen p {
+    font-weight: 400;
+    font-size: 1.3rem;
+    max-width: 500px;
+    margin-bottom: 2.5rem;
+    text-shadow: 0 0 10px rgba(0,0,0,0.2);
+  }
+
+  .btn-get-started {
+    background: #0ff;
+    color: #111;
+    font-weight: 600;
+    font-size: 1.2rem;
+    padding: 1rem 3rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #0ff;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  .btn-get-started:hover {
+    background: #08c;
+    color: #fff;
+    box-shadow: 0 0 25px #08c;
+  }
+
+  /* Hidden by default, fade in form */
+  #store-generator {
+    display: none;
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #111;
+    border-radius: 12px;
+    box-shadow: 0 0 40px rgba(0,255,255,0.2);
+    color: #eee;
+  }
+
+  #store-generator h2 {
+    margin-top: 0;
+    font-weight: 600;
+    color: #0ff;
+  }
+
+  form label {
+    display: block;
+    margin-top: 1.2rem;
+    font-weight: 500;
+  }
+
+  form input[type="text"],
+  form input[type="color"],
+  form input[type="number"] {
+    width: 100%;
+    padding: 0.6rem;
+    font-size: 1.1rem;
+    margin-top: 0.3rem;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+  }
+
+  form button {
+    margin-top: 2rem;
+    padding: 1rem 2.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    background: #0ff;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #0ff;
+    color: #111;
+    transition: background 0.3s ease;
+  }
+
+  form button:hover {
+    background: #08c;
+    color: #fff;
+    box-shadow: 0 0 40px #08c;
+  }
+
+  #products-list > div {
+    margin-top: 10px;
+  }
+
+  #store-view {
+    margin-top: 3rem;
+    padding: 2rem;
+    background: #222;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(0,255,255,0.3);
+  }
+
+  #store-view h2 {
+    color: var(--theme-color, #0ff);
+    border-bottom: 2px solid var(--theme-color, #0ff);
+    padding-bottom: 0.3rem;
+  }
+
+  .product-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .product {
+    border: 1px solid #0ff;
+    border-radius: 10px;
+    padding: 1rem;
+    width: 220px;
+    box-shadow: 0 0 10px #0ff;
+    background: #111;
+  }
+
+  .product-name {
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+  }
+
+  .product-price {
+    color: var(--theme-color, #0ff);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .buy-btn {
+    background: var(--theme-color, #0ff);
+    color: #111;
+    border: none;
+    padding: 0.6rem 1rem;
+    font-size: 1rem;
+    border-radius: 50px;
+    cursor: pointer;
+    width: 100%;
+    box-shadow: 0 0 15px var(--theme-color, #0ff);
+    transition: background 0.3s ease;
+  }
+
+  .buy-btn:hover {
+    background: #08c;
+    color: #fff;
+    box-shadow: 0 0 30px #08c;
+  }
+
+  /* Smooth fade-in/out transitions */
+  .hidden {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s ease;
+  }
+  .visible {
+    opacity: 1;
+    pointer-events: all;
+    transition: opacity 0.7s ease;
+  }
+
+</style>
+</head>
+<body>
+
+  <div class="welcome-screen" id="welcome-screen">
+    <h1>Build Your Futuristic Store Today</h1>
+    <p>Instantly generate your custom online store with zero hassle. Start selling now!</p>
+    <button class="btn-get-started" id="btn-start">Get Started</button>
+  </div>
+
+  <section id="store-generator" class="hidden">
+    <h2>Create Your Custom Store</h2>
+    <form id="store-form">
+      <label for="storeName">Store Name:</label>
+      <input type="text" id="storeName" name="storeName" placeholder="My Awesome Store" required />
+
+      <label for="themeColor">Theme Color:</label>
+      <input type="color" id="themeColor" name="themeColor" value="#0ff" required />
+
+      <label>Products:</label>
+      <div id="products-list">
+        <div>
+          <input type="text" name="productName" placeholder="Product name" required />
+          <input type="number" name="productPrice" placeholder="Price (USD)" min="0" step="0.01" required />
+        </div>
+      </div>
+      <button type="button" onclick="addProduct()">Add another product</button>
+
+      <button type="submit">Generate Store</button>
+    </form>
+
+    <div id="store-view" style="display:none;"></div>
+  </section>
+
+<script>
+  const welcomeScreen = document.getElementById('welcome-screen');
+  const storeGenerator = document.getElementById('store-generator');
+  const btnStart = document.getElementById('btn-start');
+  const storeForm = document.getElementById('store-form');
+  const storeView = document.getElementById('store-view');
+
+  btnStart.addEventListener('click', () => {
+    welcomeScreen.classList.add('hidden');
+    storeGenerator.classList.remove('hidden');
+    storeGenerator.classList.add('visible');
+    storeGenerator.scrollIntoView({behavior: 'smooth'});
+  });
+
+  function addProduct() {
+    const container = document.createElement('div');
+    container.style.marginTop = '10px';
+    container.innerHTML = `
+      <input type="text" name="productName" placeholder="Product name" required />
+      <input type="number" name="productPrice" placeholder="Price (USD)" min="0" step="0.01" required />
+    `;
+    document.getElementById('products-list').appendChild(container);
+  }
+
+  storeForm.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const storeName = this.storeName.value.trim();
+    const themeColor = this.themeColor.value;
+
+    const productNameInputs = Array.from(this.querySelectorAll('input[name="productName"]'));
+    const productPriceInputs = Array.from(this.querySelectorAll('input[name="productPrice"]'));
+
+    const products = [];
+
+    for (let i = 0; i < productNameInputs.length; i++) {
+      const name = productNameInputs[i].value.trim();
+      const price = productPriceInputs[i].value.trim();
+      if (name && price && !isNaN(price)) {
+        products.push({ name, price: parseFloat(price).toFixed(2) });
+      }
+    }
+
+    if (products.length === 0) {
+      alert('Please add at least one product.');
+      return;
+    }
+
+    generateStore(storeName, themeColor, products);
+  });
+
+  function generateStore(storeName, themeColor, products) {
+    storeView.style.display = 'block';
+    storeView.style.setProperty('--theme-color', themeColor);
+
+    let html = `<h2>${escapeHtml(storeName)}</h2>`;
+    html += `<div class="product-list">`;
+    for (const p of products) {
+      html += `
+      <div class="product">
+        <div class="product-name">${escapeHtml(p.name)}</div>
+        <div class="product-price">$${p.price}</div>
+        <button class="buy-btn" onclick="alert('Checkout not implemented yet')">Buy Now</button>
+      </div>
+      `;
+    }
+    html += `</div>`;
+
+    storeView.innerHTML = html;
+
+    // Scroll to store view
+    storeView.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function escapeHtml(text) {
+    return text.replace(/[&<>"']/g, function(m) {
+      return ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      })[m];
+    });
+  }
+</script>
+
+</body>
+</html>
